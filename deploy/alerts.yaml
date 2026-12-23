@@ -1,0 +1,30 @@
+groups:
+  - name: cloudreliability
+    rules:
+      - alert: GatewayHighErrorRate
+        expr: |
+          (
+          sum(rate(reliability_service_calls_total{source="gateway",outcome="error"}[2m]))
+          / clamp_min(sum(rate(reliability_service_calls_total{source="gateway"}[2m])),0.001)
+          ) > 0.05
+          and sum(rate(reliability_service_calls_total{source="gateway"}[2m])) > 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Gateway error rate exceeds 5% with active traffic
+      - alert: GatewayHighP95Latency
+        expr: |
+          histogram_quantile(0.95,sum by (le)(rate(reliability_service_call_seconds_bucket{source="gateway"}[2m]))) > 1
+          and sum(rate(reliability_service_calls_total{source="gateway"}[2m])) > 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Gateway P95 latency exceeds one second
+      - alert: TelemetryLossDetected
+        expr: sum(increase(reliability_telemetry_events_total{state=~"dropped|write_failed"}[2m])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: Telemetry queue rejected or failed to persist events

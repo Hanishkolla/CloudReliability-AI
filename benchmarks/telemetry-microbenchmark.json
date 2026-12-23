@@ -1,0 +1,124 @@
+{
+  "scope": "isolated SQLite persistence; synthetic spans, not HTTP traffic",
+  "results": [
+    {
+      "mode": "sync",
+      "events": 2000,
+      "submit_s": 2.726737,
+      "commit_s": 2.72688,
+      "committed_events_per_second": 733.44,
+      "collector": {
+        "mode": "sync",
+        "accepted": 2000,
+        "persisted": 2000,
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0,
+        "queue_depth": 0,
+        "capacity": 2000,
+        "last_error": null
+      },
+      "repeat": 1
+    },
+    {
+      "mode": "buffered",
+      "events": 2000,
+      "submit_s": 0.0255,
+      "commit_s": 0.136229,
+      "committed_events_per_second": 14681.18,
+      "collector": {
+        "mode": "buffered",
+        "accepted": 2000,
+        "persisted": 2000,
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0,
+        "queue_depth": 0,
+        "capacity": 2000,
+        "last_error": null
+      },
+      "repeat": 1
+    },
+    {
+      "mode": "buffered",
+      "events": 2000,
+      "submit_s": 0.013223,
+      "commit_s": 0.098301,
+      "committed_events_per_second": 20345.6,
+      "collector": {
+        "mode": "buffered",
+        "accepted": 2000,
+        "persisted": 2000,
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0,
+        "queue_depth": 0,
+        "capacity": 2000,
+        "last_error": null
+      },
+      "repeat": 2
+    },
+    {
+      "mode": "sync",
+      "events": 2000,
+      "submit_s": 1.841602,
+      "commit_s": 1.841637,
+      "committed_events_per_second": 1085.99,
+      "collector": {
+        "mode": "sync",
+        "accepted": 2000,
+        "persisted": 2000,
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0,
+        "queue_depth": 0,
+        "capacity": 2000,
+        "last_error": null
+      },
+      "repeat": 2
+    },
+    {
+      "mode": "sync",
+      "events": 2000,
+      "submit_s": 2.024977,
+      "commit_s": 2.025004,
+      "committed_events_per_second": 987.65,
+      "collector": {
+        "mode": "sync",
+        "accepted": 2000,
+        "persisted": 2000,
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0,
+        "queue_depth": 0,
+        "capacity": 2000,
+        "last_error": null
+      },
+      "repeat": 3
+    },
+    {
+      "mode": "buffered",
+      "events": 2000,
+      "submit_s": 0.022829,
+      "commit_s": 0.13251,
+      "committed_events_per_second": 15093.26,
+      "collector": {
+        "mode": "buffered",
+        "accepted": 2000,
+        "persisted": 2000,
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0,
+        "queue_depth": 0,
+        "capacity": 2000,
+        "last_error": null
+      },
+      "repeat": 3
+    }
+  ],
+  "median_committed_events_per_second": {
+    "sync": 987.65,
+    "buffered": 15093.26
+  },
+  "buffered_vs_sync_ratio": 15.28
+}

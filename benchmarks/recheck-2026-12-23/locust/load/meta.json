@@ -1,0 +1,12 @@
+{
+  "id": "3d7a2e5161ad",
+  "scenario": "load",
+  "status": "completed",
+  "started_at": "2026-12-23T06:54:19.436367+00:00",
+  "users": 50,
+  "rate": 10,
+  "duration": 12,
+  "exit_code": 0,
+  "note": "Nonzero exit may indicate request failures; inspect CSV and log.",
+  "finished_at": "2026-12-23T06:54:32.501321+00:00"
+}

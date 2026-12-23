@@ -1,0 +1,33 @@
+{
+  "mode": "buffered",
+  "users": 50,
+  "spawn_rate": 10,
+  "duration_s": 20,
+  "workload": "mixed-users-orders-30-70",
+  "collector": {
+    "mode": "buffered",
+    "accepted": 1092,
+    "persisted": 1092,
+    "dropped": 0,
+    "write_failed": 0,
+    "pending": 0,
+    "queue_depth": 0,
+    "capacity": 8192,
+    "last_error": null
+  },
+  "emitter": {
+    "mode": "buffered",
+    "accepted": 650,
+    "sent": 650,
+    "dropped": 0,
+    "failed": 0,
+    "pending": 0,
+    "queue_depth": 0
+  },
+  "architecture": "end-to-end",
+  "breaker_enabled": false,
+  "exit_code": 1,
+  "python": "3.12.16",
+  "platform": "Linux",
+  "cpu_count": 9
+}

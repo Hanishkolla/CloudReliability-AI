@@ -1,0 +1,33 @@
+// Run in the Application Insights-connected Log Analytics workspace.
+// Example 1: gateway operations, request failure percentage, and sampled percentiles.
+AppRequests
+| where TimeGenerated > ago(30m) and AppRoleName == "gateway"
+| where Name has "/api/orders" or Name has "/api/users"
+| summarize Requests=sum(ItemCount), Failed=sumif(ItemCount, Success == false),
+    P95Ms=percentile(DurationMs,95), P99Ms=percentile(DurationMs,99) by Name, bin(TimeGenerated, 1m)
+| extend FailurePct=100.0*Failed/Requests
+| order by TimeGenerated desc
+
+// Example 2: observed downstream dependency relationships; filter telemetry-control calls.
+AppDependencies
+| where TimeGenerated > ago(30m)
+| where Name !has "/api/spans" and Name !has "/health"
+| summarize Calls=sum(ItemCount), Failures=sumif(ItemCount,Success==false),
+    P95Ms=percentile(DurationMs,95) by AppRoleName, Target
+| order by Failures desc, P95Ms desc
+
+// Example 3: investigate one correlated W3C operation (paste an actual OperationId).
+let TraceOperationId = "REPLACE_WITH_OBSERVED_OPERATION_ID";
+union
+    (AppRequests | project TimeGenerated, AppRoleName, Name, OperationId, ParentId, Id, DurationMs, Success, ResultCode),
+    (AppDependencies | project TimeGenerated, AppRoleName, Name, OperationId, ParentId, Id, DurationMs, Success, ResultCode)
+| where OperationId == TraceOperationId
+| order by TimeGenerated asc
+
+// Example 4: 99% example latency-and-success SLO; burn rate over 5-minute bins.
+AppRequests
+| where TimeGenerated > ago(60m) and AppRoleName == "gateway"
+| where Name has "/api/orders" or Name has "/api/users"
+| summarize Total=sum(ItemCount), Good=sumif(ItemCount,Success==true and DurationMs<=500) by bin(TimeGenerated,5m)
+| extend SLI=100.0*Good/Total, BurnRate=(1.0-todouble(Good)/Total)/0.01
+| order by TimeGenerated desc

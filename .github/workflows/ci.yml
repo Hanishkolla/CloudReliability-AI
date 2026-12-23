@@ -1,0 +1,35 @@
+name: Reliability CI
+on: [push, pull_request]
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m compileall -q reliability device_fundamentals scripts
+      - run: python scripts/device_profile.py --seconds 3 --interval 0.5 --windows-events --output data/device-profile.json
+      - run: node --check frontend/app.js
+  performance-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Local performance experiment
+        run: python scripts/experiment.py --output data/ci --mode buffered --users 5 --rate 5 --seconds 15
+      - name: Fail if smoke workload violates reliability thresholds
+        run: python scripts/gate.py data/ci/buffered --min-requests 20 --max-error-pct 2 --max-p95-ms 3000 --output data/ci/gate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: locust-and-quality-gate
+          path: data/ci/

@@ -1,0 +1,98 @@
+{
+  "verdict": "FAIL",
+  "checks": [
+    {
+      "name": "minimum sample",
+      "passed": true,
+      "actual": 392,
+      "limit": 30
+    },
+    {
+      "name": "error rate",
+      "passed": true,
+      "actual": 0.2551,
+      "limit": 1
+    },
+    {
+      "name": "P95 latency",
+      "passed": false,
+      "actual": 3800.0,
+      "limit": 1000
+    },
+    {
+      "name": "telemetry delivery",
+      "passed": true,
+      "actual": {
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0
+      },
+      "limit": 0
+    },
+    {
+      "name": "service telemetry delivery",
+      "passed": true,
+      "actual": {
+        "dropped": 0,
+        "failed": 0,
+        "pending": 0
+      },
+      "limit": 0
+    },
+    {
+      "name": "workload comparability",
+      "passed": true,
+      "actual": {
+        "candidate": {
+          "users": 50,
+          "spawn_rate": 10,
+          "duration_s": 20,
+          "workload": "mixed-users-orders-30-70"
+        },
+        "baseline": {
+          "users": 50,
+          "spawn_rate": 10,
+          "duration_s": 20,
+          "workload": "mixed-users-orders-30-70"
+        }
+      },
+      "limit": "same workload"
+    },
+    {
+      "name": "baseline sample",
+      "passed": true,
+      "actual": 312,
+      "limit": 30
+    },
+    {
+      "name": "P95 regression",
+      "passed": true,
+      "actual": 18.75,
+      "limit": 20
+    },
+    {
+      "name": "throughput regression",
+      "passed": true,
+      "actual": -25.499,
+      "limit": 15
+    }
+  ],
+  "metrics": {
+    "requests": 392,
+    "failures": 1,
+    "rps": 20.696,
+    "mean_ms": 1256.776,
+    "p95_ms": 3800.0,
+    "p99_ms": 5400.0,
+    "error_pct": 0.2551
+  },
+  "baseline_metrics": {
+    "requests": 312,
+    "failures": 172,
+    "rps": 16.491,
+    "mean_ms": 1891.223,
+    "p95_ms": 3200.0,
+    "p99_ms": 3400.0,
+    "error_pct": 55.1282
+  }
+}

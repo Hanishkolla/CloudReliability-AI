@@ -1,0 +1,56 @@
+x-service: &service
+  build: .
+  command: ["python","-m","uvicorn","reliability.services:app","--host","0.0.0.0","--port","8000"]
+x-urls: &urls
+  GATEWAY_URL: http://gateway:8000
+  USERS_URL: http://users:8000
+  ORDERS_URL: http://orders:8000
+  INVENTORY_URL: http://inventory:8000
+  PAYMENTS_URL: http://payments:8000
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+services:
+  gateway:
+    build: .
+    environment:
+      <<: *urls
+      RELIABILITY_DATA_DIR: /app/data
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["reliability-data:/app/data"]
+    depends_on: [users,orders,inventory,payments,jaeger]
+  users:
+    <<: *service
+    environment:
+      <<: *urls
+      SERVICE_NAME: users
+  orders:
+    <<: *service
+    environment:
+      <<: *urls
+      SERVICE_NAME: orders
+  inventory:
+    <<: *service
+    environment:
+      <<: *urls
+      SERVICE_NAME: inventory
+  payments:
+    <<: *service
+    environment:
+      <<: *urls
+      SERVICE_NAME: payments
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["127.0.0.1:16686:16686"]
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./deploy/prometheus.yaml:/etc/prometheus/prometheus.yml:ro", "./deploy/alerts.yaml:/etc/prometheus/alerts.yml:ro"]
+  grafana:
+    image: grafana/grafana:11.3.0
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+volumes:
+  reliability-data:

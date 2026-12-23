@@ -1,0 +1,12 @@
+{
+  "id": "321919113ef1",
+  "scenario": "spike",
+  "status": "completed",
+  "started_at": "2026-12-22T12:01:40.532802+00:00",
+  "users": 100,
+  "rate": 40,
+  "duration": 60,
+  "exit_code": 1,
+  "note": "Nonzero exit may indicate request failures; inspect CSV and log.",
+  "finished_at": "2026-12-22T12:02:34.517605+00:00"
+}

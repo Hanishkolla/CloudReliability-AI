@@ -1,0 +1,53 @@
+{
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "minimum sample",
+      "passed": true,
+      "actual": 104,
+      "limit": 30
+    },
+    {
+      "name": "error rate",
+      "passed": true,
+      "actual": 0.0,
+      "limit": 1
+    },
+    {
+      "name": "P95 latency",
+      "passed": true,
+      "actual": 160.0,
+      "limit": 1000
+    },
+    {
+      "name": "telemetry delivery",
+      "passed": true,
+      "actual": {
+        "dropped": 0,
+        "write_failed": 0,
+        "pending": 0
+      },
+      "limit": 0
+    },
+    {
+      "name": "service telemetry delivery",
+      "passed": true,
+      "actual": {
+        "dropped": 0,
+        "failed": 0,
+        "pending": 0
+      },
+      "limit": 0
+    }
+  ],
+  "metrics": {
+    "requests": 104,
+    "failures": 0,
+    "rps": 7.771,
+    "mean_ms": 61.661,
+    "p95_ms": 160.0,
+    "p99_ms": 220.0,
+    "error_pct": 0.0
+  },
+  "baseline_metrics": null
+}

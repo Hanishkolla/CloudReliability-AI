@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "fault_elapsed_s": 0.979,
+  "observed_recovery_after_reset_s": 4.834,
+  "failed_probes": [
+    {
+      "phase": "fault",
+      "status": 503,
+      "elapsed_ms": 262.89,
+      "trace_id": "e880b444-25a6-4ee5-874f-19af5dfa38e0"
+    },
+    {
+      "phase": "fault",
+      "status": 503,
+      "elapsed_ms": 210.01,
+      "trace_id": "4fc1c8bf-55ac-4231-bf56-719dd8be0ab5"
+    },
+    {
+      "phase": "fault",
+      "status": 503,
+      "elapsed_ms": 241.74,
+      "trace_id": "fce76dc2-7963-45d5-9be2-2fab2bb2cd9b"
+    },
+    {
+      "phase": "fault",
+      "status": 503,
+      "elapsed_ms": 51.35,
+      "trace_id": "5e93846a-6ae2-4ab1-a51c-502080b0b8a1"
+    },
+    {
+      "phase": "fault",
+      "status": 503,
+      "elapsed_ms": 75.88,
+      "trace_id": "3b14b137-7810-40ce-9bf1-cd609e1e97a8"
+    }
+  ],
+  "open_state": {
+    "service": "orders",
+    "enabled": true,
+    "dependencies": {
+      "inventory": {
+        "state": "closed",
+        "consecutive_failures": 0,
+        "rejected": 0,
+        "cooldown_remaining_s": 0
+      },
+      "payments": {
+        "state": "open",
+        "consecutive_failures": 3,
+        "rejected": 2,
+        "cooldown_remaining_s": 4.85
+      }
+    },
+    "telemetry_emitter": {
+      "mode": "buffered",
+      "accepted": 18,
+      "sent": 16,
+      "dropped": 0,
+      "failed": 0,
+      "pending": 2,
+      "queue_depth": 0
+    }
+  },
+  "failure_trace": {
+    "state": "failed",
+    "missing_edges": [],
+    "failure_origin": [
+      {
+        "source": "orders",
+        "target": "payments",
+        "status": 503,
+        "error_kind": "circuit_open",
+        "duration_ms": 0.006
+      }
+    ],
+    "timeline": [
+      {
+        "source": "gateway",
+        "target": "orders",
+        "status": 503,
+        "start_ms": 0.0,
+        "duration_ms": 63.074,
+        "error_kind": "downstream_http_error"
+      },
+      {
+        "source": "orders",
+        "target": "inventory",
+        "status": 200,
+        "start_ms": 26.68,
+        "duration_ms": 21.3,
+        "error_kind": null
+      },
+      {
+        "source": "orders",
+        "target": "payments",
+        "status": 503,
+        "start_ms": 47.99,
+        "duration_ms": 0.006,
+        "error_kind": "circuit_open"
+      }
+    ],
+    "root_request_ms": 63.074,
+    "note": "Child durations are nested; do not add them to gateway duration. Missing downstream calls during failure may be legitimate short circuiting."
+  },
+  "recovered_state": {
+    "service": "orders",
+    "enabled": true,
+    "dependencies": {
+      "inventory": {
+        "state": "closed",
+        "consecutive_failures": 0,
+        "rejected": 0,
+        "cooldown_remaining_s": 0
+      },
+      "payments": {
+        "state": "closed",
+        "consecutive_failures": 0,
+        "rejected": 23,
+        "cooldown_remaining_s": 0
+      }
+    },
+    "telemetry_emitter": {
+      "mode": "buffered",
+      "accepted": 62,
+      "sent": 60,
+      "dropped": 0,
+      "failed": 0,
+      "pending": 2,
+      "queue_depth": 0
+    }
+  }
+}

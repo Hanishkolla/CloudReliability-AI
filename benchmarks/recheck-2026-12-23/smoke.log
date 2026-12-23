@@ -1,0 +1,1 @@
+PASS: healthy requests, correlated trace, four observed edges, simulated payment failure, upstream impact and recovery.

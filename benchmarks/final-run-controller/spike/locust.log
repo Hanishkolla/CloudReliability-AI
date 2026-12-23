@@ -1,0 +1,37 @@
+[2026-12-22 17:31:45,616] 7a8b6c1e5598/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-22 17:31:45,620] 7a8b6c1e5598/INFO/locust.runners: Shape test starting.
+[2026-12-22 17:31:45,626] 7a8b6c1e5598/INFO/locust.runners: Shape worker starting
+[2026-12-22 17:31:45,626] 7a8b6c1e5598/INFO/locust.runners: Shape test updating to 10 users at 5.00 spawn rate
+[2026-12-22 17:31:45,632] 7a8b6c1e5598/INFO/locust.runners: Ramping to 10 users at a rate of 5.00 per second
+[2026-12-22 17:31:46,634] 7a8b6c1e5598/INFO/locust.runners: All users spawned: {"ReliabilityUser": 10} (10 total users)
+[2026-12-22 17:31:57,664] 7a8b6c1e5598/INFO/locust.runners: Shape test updating to 100 users at 40.00 spawn rate
+[2026-12-22 17:31:57,665] 7a8b6c1e5598/INFO/locust.runners: Ramping to 100 users at a rate of 40.00 per second
+[2026-12-22 17:31:59,678] 7a8b6c1e5598/INFO/locust.runners: All users spawned: {"ReliabilityUser": 100} (100 total users)
+[2026-12-22 17:32:15,876] 7a8b6c1e5598/INFO/locust.runners: Shape test updating to 10 users at 40.00 spawn rate
+[2026-12-22 17:32:15,882] 7a8b6c1e5598/INFO/locust.runners: Ramping to 10 users at a rate of 40.00 per second
+[2026-12-22 17:32:17,911] 7a8b6c1e5598/INFO/locust.runners: All users spawned: {"ReliabilityUser": 10} (10 total users)
+[2026-12-22 17:32:33,944] 7a8b6c1e5598/INFO/locust.runners: Shape test stopping
+[2026-12-22 17:32:34,041] 7a8b6c1e5598/INFO/locust.main: Shape test completed, shutting down
+[2026-12-22 17:32:34,041] 7a8b6c1e5598/INFO/locust.main: Run time limit set to 60 seconds
+[2026-12-22 17:32:34,042] 7a8b6c1e5598/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/orders                                                                      589  284(48.22%) |   2180      15    5128   3200 |   12.23        5.90
+GET      /api/users                                                                       302     0(0.00%) |    621       9    2621    390 |    6.27        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       891  284(31.87%) |   1652       9    5128    740 |   18.51        5.90
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/orders                                                                          3200   3500   3700   3800   4100   4300   4800   4900   5100   5100   5100    589
+GET      /api/users                                                                            390    700    910   1300   1700   2100   2300   2600   2600   2600   2600    302
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            740   3100   3500   3600   3900   4200   4600   4800   5100   5100   5100    891
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+284                GET /api/orders: HTTPError('503 Server Error: Service Unavailable for url: /api/orders')            
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

@@ -1,0 +1,185 @@
+{
+  "capture": {
+    "schema_version": 1,
+    "device_id": "release-check",
+    "inventory": {
+      "os_family": "Linux",
+      "release": "6.18.64",
+      "architecture": "x86_64",
+      "logical_cpus": 9,
+      "physical_cpus": 9,
+      "total_memory_bytes": 10451398656
+    },
+    "samples": [
+      {
+        "timestamp_utc": "2026-12-23T06:53:39.336275+00:00",
+        "elapsed_s": 0.5018,
+        "sample_interval_s": 0.5018,
+        "system_cpu_pct": 2.6,
+        "memory_used_pct": 9.3,
+        "available_memory_bytes": 9481961472,
+        "collector_process_cpu_pct": 0.0,
+        "collector_process_rss_bytes": 14434304,
+        "read_bytes_per_s": null,
+        "write_bytes_per_s": null,
+        "battery": {
+          "available": false,
+          "percent": null,
+          "plugged_in": null
+        }
+      },
+      {
+        "timestamp_utc": "2026-12-23T06:53:39.840206+00:00",
+        "elapsed_s": 1.0036,
+        "sample_interval_s": 0.5018,
+        "system_cpu_pct": 4.0,
+        "memory_used_pct": 9.3,
+        "available_memory_bytes": 9483337728,
+        "collector_process_cpu_pct": 0.0,
+        "collector_process_rss_bytes": 14442496,
+        "read_bytes_per_s": null,
+        "write_bytes_per_s": null,
+        "battery": {
+          "available": false,
+          "percent": null,
+          "plugged_in": null
+        }
+      },
+      {
+        "timestamp_utc": "2026-12-23T06:53:40.342511+00:00",
+        "elapsed_s": 1.5082,
+        "sample_interval_s": 0.5045,
+        "system_cpu_pct": 2.4,
+        "memory_used_pct": 9.3,
+        "available_memory_bytes": 9483337728,
+        "collector_process_cpu_pct": 0.0,
+        "collector_process_rss_bytes": 14442496,
+        "read_bytes_per_s": null,
+        "write_bytes_per_s": null,
+        "battery": {
+          "available": false,
+          "percent": null,
+          "plugged_in": null
+        }
+      },
+      {
+        "timestamp_utc": "2026-12-23T06:53:40.843728+00:00",
+        "elapsed_s": 2.0092,
+        "sample_interval_s": 0.501,
+        "system_cpu_pct": 2.8,
+        "memory_used_pct": 9.2,
+        "available_memory_bytes": 9485463552,
+        "collector_process_cpu_pct": 2.0,
+        "collector_process_rss_bytes": 14442496,
+        "read_bytes_per_s": null,
+        "write_bytes_per_s": null,
+        "battery": {
+          "available": false,
+          "percent": null,
+          "plugged_in": null
+        }
+      },
+      {
+        "timestamp_utc": "2026-12-23T06:53:41.344599+00:00",
+        "elapsed_s": 2.5101,
+        "sample_interval_s": 0.501,
+        "system_cpu_pct": 2.0,
+        "memory_used_pct": 9.2,
+        "available_memory_bytes": 9485463552,
+        "collector_process_cpu_pct": 0.0,
+        "collector_process_rss_bytes": 14442496,
+        "read_bytes_per_s": null,
+        "write_bytes_per_s": null,
+        "battery": {
+          "available": false,
+          "percent": null,
+          "plugged_in": null
+        }
+      },
+      {
+        "timestamp_utc": "2026-12-23T06:53:41.835359+00:00",
+        "elapsed_s": 3.0002,
+        "sample_interval_s": 0.4901,
+        "system_cpu_pct": 2.0,
+        "memory_used_pct": 9.2,
+        "available_memory_bytes": 9488236544,
+        "collector_process_cpu_pct": 0.0,
+        "collector_process_rss_bytes": 14442496,
+        "read_bytes_per_s": null,
+        "write_bytes_per_s": null,
+        "battery": {
+          "available": false,
+          "percent": null,
+          "plugged_in": null
+        }
+      }
+    ],
+    "scope": "read-only system counters visible to the current OS/container; process counters are collector-only"
+  },
+  "summary": {
+    "device_id": "release-check",
+    "os": "Linux",
+    "sample_count": 6,
+    "metrics": {
+      "system_cpu_pct": {
+        "count": 6,
+        "mean": 2.633,
+        "p95": 3.7,
+        "max": 4.0
+      },
+      "memory_used_pct": {
+        "count": 6,
+        "mean": 9.25,
+        "p95": 9.3,
+        "max": 9.3
+      },
+      "available_memory_bytes": {
+        "count": 6,
+        "mean": 9484633429.333,
+        "p95": 9487543296.0,
+        "max": 9488236544.0
+      },
+      "collector_process_cpu_pct": {
+        "count": 6,
+        "mean": 0.333,
+        "p95": 1.5,
+        "max": 2.0
+      },
+      "collector_process_rss_bytes": {
+        "count": 6,
+        "mean": 14441130.667,
+        "p95": 14442496.0,
+        "max": 14442496.0
+      },
+      "read_bytes_per_s": {
+        "count": 0,
+        "mean": null,
+        "p95": null,
+        "max": null
+      },
+      "write_bytes_per_s": {
+        "count": 0,
+        "mean": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "battery": {
+      "available_samples": 0,
+      "charge_pct": {
+        "count": 0,
+        "mean": null,
+        "p95": null,
+        "max": null
+      },
+      "observed_charge_change_percentage_points": null,
+      "power_source_changed": null,
+      "note": "Charge percentage is not electrical power (watts); short readings cannot establish battery life."
+    }
+  },
+  "windows_events": {
+    "available": false,
+    "reason": "Windows Event Log requires Windows",
+    "groups": []
+  }
+}

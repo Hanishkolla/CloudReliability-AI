@@ -1,0 +1,23 @@
+{
+  "mode": "buffered",
+  "users": 100,
+  "spawn_rate": 20,
+  "duration_s": 20,
+  "workload": "mixed-users-orders-30-70",
+  "collector": {
+    "mode": "buffered",
+    "accepted": 578,
+    "persisted": 578,
+    "dropped": 0,
+    "write_failed": 0,
+    "pending": 0,
+    "queue_depth": 0,
+    "capacity": 8192,
+    "last_error": null
+  },
+  "breaker_enabled": false,
+  "exit_code": 1,
+  "python": "3.12.16",
+  "platform": "Linux",
+  "cpu_count": 9
+}

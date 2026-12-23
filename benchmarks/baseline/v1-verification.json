@@ -1,0 +1,23 @@
+{
+  "live_smoke": "passed",
+  "baseline": {
+    "id": "df86d929f54a",
+    "scenario": "baseline",
+    "status": "completed",
+    "started_at": "2026-12-22T11:04:05.733918+00:00",
+    "users": 10,
+    "rate": 5,
+    "duration": 30,
+    "exit_code": 0,
+    "note": "Nonzero exit may indicate request failures; inspect CSV and log.",
+    "finished_at": "2026-12-22T11:04:37.985559+00:00",
+    "metrics": {
+      "Request Count": 324.0,
+      "Failure Count": 0.0,
+      "Requests/s": 11.443566373240095,
+      "Average Response Time": 251.48231633642155,
+      "95%": 760.0,
+      "99%": 1200.0
+    }
+  }
+}

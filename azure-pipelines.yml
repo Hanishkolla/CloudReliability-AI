@@ -1,0 +1,19 @@
+trigger:
+  - main
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - script: |
+      python -m pip install -r requirements.txt
+      python -m pytest -q
+    displayName: Unit and API tests
+  - script: python scripts/experiment.py --output data/ci --mode buffered --users 5 --rate 5 --seconds 15
+    displayName: Local Locust performance smoke
+  - script: python scripts/gate.py data/ci/buffered --min-requests 20 --max-error-pct 2 --max-p95-ms 3000 --output data/ci/gate.json
+    displayName: Reliability release gate
+  - publish: data/ci
+    artifact: reliability-evidence
+    condition: always()

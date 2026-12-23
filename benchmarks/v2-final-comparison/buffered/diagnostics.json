@@ -1,0 +1,78 @@
+{
+  "incidents": {
+    "traces": 442,
+    "failed_root_traces": 10,
+    "partial_traces": 0,
+    "failure_leads": [
+      {
+        "source": "gateway",
+        "target": "orders",
+        "kind": "timeout",
+        "count": 10
+      }
+    ],
+    "note": "Evidence-backed failure leads based on observed failure chains; not proof of underlying cause."
+  },
+  "slo_windows": [
+    {
+      "minutes": 1,
+      "count": 442,
+      "good": 151,
+      "bad": 291,
+      "sli_pct": 34.163,
+      "burn_rate": 65.837,
+      "confidence_95": {
+        "low_pct": 29.895,
+        "high_pct": 38.704
+      }
+    },
+    {
+      "minutes": 5,
+      "count": 442,
+      "good": 151,
+      "bad": 291,
+      "sli_pct": 34.163,
+      "burn_rate": 65.837,
+      "confidence_95": {
+        "low_pct": 29.895,
+        "high_pct": 38.704
+      }
+    },
+    {
+      "minutes": 15,
+      "count": 442,
+      "good": 151,
+      "bad": 291,
+      "sli_pct": 34.163,
+      "burn_rate": 65.837,
+      "confidence_95": {
+        "low_pct": 29.895,
+        "high_pct": 38.704
+      }
+    },
+    {
+      "minutes": 60,
+      "count": 442,
+      "good": 151,
+      "bad": 291,
+      "sli_pct": 34.163,
+      "burn_rate": 65.837,
+      "confidence_95": {
+        "low_pct": 29.895,
+        "high_pct": 38.704
+      }
+    }
+  ],
+  "collector": {
+    "mode": "buffered",
+    "accepted": 1092,
+    "persisted": 1092,
+    "dropped": 0,
+    "write_failed": 0,
+    "pending": 0,
+    "queue_depth": 0,
+    "capacity": 8192,
+    "last_error": null
+  },
+  "window_minutes": 15
+}

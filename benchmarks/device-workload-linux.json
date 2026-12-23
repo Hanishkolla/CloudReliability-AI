@@ -1,0 +1,69 @@
+{
+  "scope": "synthetic application aggregation; NOT OS kernel or battery optimization",
+  "events": 100000,
+  "groups": 100,
+  "repeats": 3,
+  "same_output": true,
+  "trials": [
+    {
+      "mode": "reference",
+      "repeat": 1,
+      "wall_ms": 5184.9245,
+      "process_cpu_ms": 5170.0,
+      "rss_before_bytes": 20721664,
+      "rss_after_bytes": 20729856
+    },
+    {
+      "mode": "optimized",
+      "repeat": 1,
+      "wall_ms": 89.8181,
+      "process_cpu_ms": 90.0,
+      "rss_before_bytes": 20733952,
+      "rss_after_bytes": 20738048
+    },
+    {
+      "mode": "optimized",
+      "repeat": 2,
+      "wall_ms": 91.1679,
+      "process_cpu_ms": 90.0,
+      "rss_before_bytes": 20738048,
+      "rss_after_bytes": 20738048
+    },
+    {
+      "mode": "reference",
+      "repeat": 2,
+      "wall_ms": 3036.6803,
+      "process_cpu_ms": 3040.0,
+      "rss_before_bytes": 20738048,
+      "rss_after_bytes": 20738048
+    },
+    {
+      "mode": "reference",
+      "repeat": 3,
+      "wall_ms": 3369.1476,
+      "process_cpu_ms": 3370.0,
+      "rss_before_bytes": 20738048,
+      "rss_after_bytes": 20738048
+    },
+    {
+      "mode": "optimized",
+      "repeat": 3,
+      "wall_ms": 96.2356,
+      "process_cpu_ms": 100.0,
+      "rss_before_bytes": 20738048,
+      "rss_after_bytes": 20738048
+    }
+  ],
+  "medians": {
+    "reference": {
+      "wall_ms": 3369.1476,
+      "process_cpu_ms": 3370.0
+    },
+    "optimized": {
+      "wall_ms": 91.1679,
+      "process_cpu_ms": 90.0
+    }
+  },
+  "wall_time_ratio": 36.955,
+  "note": "Process RSS endpoint snapshots are not peak memory. CPU time resolution may be coarse; no power measurements."
+}

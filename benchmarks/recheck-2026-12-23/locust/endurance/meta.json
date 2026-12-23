@@ -1,0 +1,12 @@
+{
+  "id": "ddd07ca148b8",
+  "scenario": "endurance",
+  "status": "completed",
+  "started_at": "2026-12-23T06:55:55.863296+00:00",
+  "users": 30,
+  "rate": 10,
+  "duration": 12,
+  "exit_code": 0,
+  "note": "Nonzero exit may indicate request failures; inspect CSV and log.",
+  "finished_at": "2026-12-23T06:56:10.741187+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "df86d929f54a",
+  "scenario": "baseline",
+  "status": "completed",
+  "started_at": "2026-12-22T11:04:05.733918+00:00",
+  "users": 10,
+  "rate": 5,
+  "duration": 30,
+  "exit_code": 0,
+  "note": "Nonzero exit may indicate request failures; inspect CSV and log.",
+  "finished_at": "2026-12-22T11:04:37.985559+00:00"
+}
